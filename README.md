@@ -2,7 +2,7 @@
 
 Simple, fast, reliable message delivery for .NET.
 
-[![Build](https://github.com/mape1402/pelican/actions/workflows/CI.yml/badge.svg)](https://github.com/mape1402/pelican/actions/workflows/CI.yml)
+[![Build](https://github.com/mape1402/pelican/actions/workflows/library-verification.yml/badge.svg)](https://github.com/mape1402/pelican/actions/workflows/library-verification.yml)
 [![NuGet](https://img.shields.io/nuget/v/Pelican.Mediator.svg)](https://www.nuget.org/packages/Pelican.Mediator/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
