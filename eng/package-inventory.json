@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "repository": "mape1402/pelican",
+  "evaluatedSourceSha": "471e4a1679727f7c4f976f249b7e16835e24d8ed",
+  "packages": [
+    {
+      "id": "Pelican.Mediator",
+      "project": "src/Pelican.Mediator/Pelican.Mediator.csproj",
+      "kind": "library",
+      "frameworks": [
+        "net8.0",
+        "net9.0",
+        "net10.0"
+      ]
+    },
+    {
+      "id": "Pelican.Testing",
+      "project": "src/Pelican.Testing/Pelican.Testing.csproj",
+      "kind": "library",
+      "frameworks": [
+        "net8.0",
+        "net9.0",
+        "net10.0"
+      ]
+    }
+  ],
+  "excludedProjects": [
+    "tests/Pelican.Mediator.Tests/Pelican.Mediator.Tests.csproj",
+    "tests/Pelican.Testing.Tests/Pelican.Testing.Tests.csproj",
+    "tests/Pelican.Testing.Fixtures/Pelican.Testing.Fixtures.csproj"
+  ],
+  "testProjects": [
+    "tests/Pelican.Mediator.Tests/Pelican.Mediator.Tests.csproj",
+    "tests/Pelican.Testing.Tests/Pelican.Testing.Tests.csproj"
+  ],
+  "verificationFrameworks": [
+    "net8.0",
+    "net9.0",
+    "net10.0"
+  ],
+  "coverage": {
+    "existingWorkflowFloor": null,
+    "agreementPending": true,
+    "requireMeasuredBaseline": true,
+    "lineMinimum": 84,
+    "branchMinimum": 61,
+    "proposalBasis": "Measured combined library baseline290/345lines,70/114branches; no previous numeric gate. Pending Eva/architect agreement before activation.",
+    "reportGeneratorVersion": "5.6.4"
+  },
+  "versionProviders": {
+    "preserveMinVer": true,
+    "centralPackageManagement": true,
+    "publicVersionSelected": false
+  },
+  "symbolFormat": "snupkg",
+  "publicationEnabledByInventory": false
+}
