@@ -106,7 +106,7 @@ public sealed class PublicSymbolVerificationTests
     }
     /// <summary>The public NuGet service's bounded storage redirect preserves actual payload verification.</summary>
     [Theory]
-    [InlineData("", "gbsvs")] [InlineData("00", "gbsvs")] [InlineData("00", "5dkvs")]
+    [InlineData("", "gbsvs")] [InlineData("00", "gbsvs")] [InlineData("00", "5dkvs")] [InlineData("00", "4vyvs")]
     public async Task NugetStorageRedirectPassesWithoutAuthorization(string suffix, string storagePrefix)
     {
         var fixture = new SymbolFixture();
@@ -150,6 +150,26 @@ public sealed class PublicSymbolVerificationTests
         });
         using var client = new HttpClient(handler);
         await Assert.ThrowsAnyAsync<Exception>(() => fixture.Verifier(client).VerifyAsync("1.2.3"));
+        Assert.Equal(2, handler.Requests.Count);
+    }
+
+    /// <summary>Valid symbol paths do not authorize unrelated accounts or lookalike storage hosts.</summary>
+    [Theory]
+    [InlineData("unrelated.blob.core.windows.net")]
+    [InlineData("4vyvsevilblobprodcus361.blob.core.windows.net")]
+    [InlineData("4vyvsblobprodcus361.blob.core.windows.net.evil.example")]
+    public async Task UntrustedOriginWithValidSymbolPathIsNotFollowed(string host)
+    {
+        var fixture = new SymbolFixture();
+        using var handler = new SymbolHttpHandler(request =>
+        {
+            if (request.RequestUri.Host != "symbols.nuget.org") return Good(fixture, request);
+            var redirect = new HttpResponseMessage(HttpStatusCode.Found);
+            redirect.Headers.Location = new Uri("https://" + host + "/b-" + new string('a', 32) + "/" + new string('B', 64) + "00.blob?synthetic=fixture");
+            return redirect;
+        });
+        using var client = new HttpClient(handler);
+        await Assert.ThrowsAsync<InvalidOperationException>(() => fixture.Verifier(client).VerifyAsync("1.2.3"));
         Assert.Equal(2, handler.Requests.Count);
     }
 

@@ -119,7 +119,7 @@ public sealed class PublicSymbolVerifier
     private async Task<byte[]> DownloadAsync(Uri uri, byte[] checksum, CancellationToken cancellationToken, bool symbolStorage = false)
     {
         if (uri.Scheme != "https" || uri.Port != 443 || !string.IsNullOrEmpty(uri.UserInfo) ||
-            (symbolStorage ? !Regex.IsMatch(uri.Host, @"\A(?:gbsvs|5dkvs)blobprod[a-z0-9]+\.blob\.core\.windows\.net\z") ||
+            (symbolStorage ? !Regex.IsMatch(uri.Host, @"\A(?:gbsvs|5dkvs|4vyvs)blobprod[a-z0-9]+\.blob\.core\.windows\.net\z") ||
                 !Regex.IsMatch(uri.AbsolutePath, @"\A/b-[a-f0-9]{32}/[a-fA-F0-9]{64}(?:00)?\.blob\z")
                 : uri.Host is not ("api.nuget.org" or "symbols.nuget.org")))
             throw new InvalidOperationException("Only the public NuGet package and symbol origins are allowed.");
