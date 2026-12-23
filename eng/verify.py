@@ -98,12 +98,12 @@ def validate_coverage_scope(path):
 
 
 def test(version):
-    """Execute both suites on every supported runtime and merge library-only net8 coverage."""
+    """Execute all suites on every supported runtime and merge library-only net8 coverage."""
     report = ROOT / 'artifacts/coverage/coverage.cobertura.xml'
     raw = ROOT / 'artifacts/coverage/raw'
     if report.exists() or (raw.exists() and any(raw.iterdir())):
         raise ValueError('Fresh coverage evidence is required; retain earlier evidence outside the checkout.')
-    projects = ('Pelican.Mediator.Tests', 'Pelican.Testing.Tests')
+    projects = tuple(Path(path).stem for path in json.loads((ROOT / 'eng/package-inventory.json').read_text())['testProjects'])
     for framework in FRAMEWORKS:
         for project in projects:
             results = raw / project if framework == 'net8.0' else ROOT / 'artifacts/test-results'

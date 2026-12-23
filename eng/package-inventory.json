@@ -27,11 +27,14 @@
   "excludedProjects": [
     "tests/Pelican.Mediator.Tests/Pelican.Mediator.Tests.csproj",
     "tests/Pelican.Testing.Tests/Pelican.Testing.Tests.csproj",
-    "tests/Pelican.Testing.Fixtures/Pelican.Testing.Fixtures.csproj"
+    "tests/Pelican.Testing.Fixtures/Pelican.Testing.Fixtures.csproj",
+    "eng/SymbolVerification/SymbolVerification.csproj",
+    "tests/Pelican.SymbolVerification.Tests/Pelican.SymbolVerification.Tests.csproj"
   ],
   "testProjects": [
     "tests/Pelican.Mediator.Tests/Pelican.Mediator.Tests.csproj",
-    "tests/Pelican.Testing.Tests/Pelican.Testing.Tests.csproj"
+    "tests/Pelican.Testing.Tests/Pelican.Testing.Tests.csproj",
+    "tests/Pelican.SymbolVerification.Tests/Pelican.SymbolVerification.Tests.csproj"
   ],
   "verificationFrameworks": [
     "net8.0",
